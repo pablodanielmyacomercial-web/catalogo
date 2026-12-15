@@ -1,0 +1,36 @@
+(function(){
+var K="mya_carrito",WA=document.body.getAttribute("data-wa"),R=document.body.getAttribute("data-raiz")||"";
+function get(){try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}}
+function set(l){try{localStorage.setItem(K,JSON.stringify(l))}catch(e){}pintar()}
+var btn=document.createElement("button");btn.className="cart vacio";btn.setAttribute("aria-label","Ver carrito");btn.innerHTML="🛒<span>0</span>";document.body.appendChild(btn);
+var pan=document.createElement("div");pan.className="cartp";pan.hidden=true;
+pan.innerHTML='<div class="bx"><div class="hd"><span>Tu carrito</span><button aria-label="Cerrar">×</button></div><ul></ul><div class="ft"><p>Mandame tu lista y te paso el precio en 18 cuotas sin interés y la disponibilidad.</p><a class="env" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="vaciar">Vaciar carrito</button></div></div>';
+document.body.appendChild(pan);
+var ul=pan.querySelector("ul"),env=pan.querySelector(".env");
+function cerrar(){pan.hidden=true}
+btn.onclick=function(){pintar();pan.hidden=false};
+pan.querySelector(".hd button").onclick=cerrar;
+pan.onclick=function(ev){if(ev.target===pan)cerrar()};
+pan.querySelector(".vaciar").onclick=function(){set([])};
+function pintar(){
+  var l=get();btn.querySelector("span").textContent=l.length;btn.classList.toggle("vacio",!l.length);
+  pan.querySelector(".hd span").textContent="Tu carrito ("+l.length+")";
+  var bs=document.querySelectorAll(".add");
+  for(var i=0;i<bs.length;i++){var b=bs[i],en=l.some(function(x){return x.c===b.getAttribute("data-c")});
+    b.classList.toggle("en",en);b.textContent=en?"✓ En el carrito":(b.classList.contains("grande")?"🛒 Agregar al carrito":"🛒 Agregar")}
+  ul.innerHTML="";
+  if(!l.length){var v=document.createElement("li");v.className="vac";v.textContent="Todavía no agregaste productos.";ul.appendChild(v)}
+  l.forEach(function(x,i){var li=document.createElement("li"),im=document.createElement("img"),d=document.createElement("div"),sm=document.createElement("small"),q=document.createElement("button");
+    im.src=x.i||"";im.alt="";d.textContent=x.t;sm.textContent="COD. "+x.c;d.appendChild(sm);q.textContent="×";q.setAttribute("aria-label","Quitar");
+    q.onclick=function(){var m=get();m.splice(i,1);set(m)};li.appendChild(im);li.appendChild(d);li.appendChild(q);ul.appendChild(li)});
+  var txt="Hola Pablo, armé este carrito en el catálogo de M&A y quiero consultar en 18 cuotas sin interés:\n\n"+
+    l.map(function(x,i){return (i+1)+". COD."+x.c+" - "+x.t}).join("\n")+"\n\n¿Me pasás info?";
+  env.href="https://wa.me/"+WA+"?text="+encodeURIComponent(txt);env.classList.toggle("off",!l.length);
+}
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".add");if(!b)return;ev.preventDefault();
+  var l=get(),c=b.getAttribute("data-c"),k=-1;l.forEach(function(x,i){if(x.c===c)k=i});
+  if(k>=0)l.splice(k,1);else{l.push({c:c,t:b.getAttribute("data-t"),i:b.getAttribute("data-i")});btn.classList.remove("salta");void btn.offsetWidth;btn.classList.add("salta")}
+  set(l)});
+window.addEventListener("storage",pintar);
+pintar();
+})();
