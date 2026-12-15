@@ -13,6 +13,13 @@ a{color:inherit}
 @media(max-width:560px){.hero .in{gap:8px;padding:6px 8px}.hero .av{height:74px}.hero .tx{gap:6px}.hero .wa{margin-left:0;font-size:13px;padding:6px 12px;gap:6px}.hero .wa svg{width:16px;height:16px}}
 main{max-width:1100px;margin:0 auto;padding:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.pagos{background:#fff;border-bottom:1px solid #dde5f2}
+.pagos .in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.pagos .lg{display:flex;gap:6px;flex-wrap:wrap}
+.pagos .lg img{height:26px;width:auto;border:1px solid #e3e8f0;border-radius:5px;background:#fff;padding:2px 4px}
+.pagos ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;color:#12213a}
+.pagos .pr{color:#c43e00}
+@media(max-width:560px){.pagos .in{padding:6px 10px}.pagos .lg img{height:22px}.pagos ul{font-size:12px;flex-direction:column}}
 .card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08);display:flex;flex-direction:column;text-decoration:none}
 .card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#e8edf5}
 .card .n{font-size:13px;font-weight:600;padding:8px 10px 4px;flex:1}
