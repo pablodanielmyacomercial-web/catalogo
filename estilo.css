@@ -16,7 +16,10 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08);display:flex;flex-direction:column;text-decoration:none}
 .card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#e8edf5}
 .card .n{font-size:13px;font-weight:600;padding:8px 10px 4px;flex:1}
-.card .c{font-size:11px;color:#5b6b85;padding:0 10px 10px}
+.card .c{font-size:11px;color:#5b6b85;padding:0 10px 8px}
+.card .lk{display:flex;flex-direction:column;flex:1;text-decoration:none}
+.cw{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 8px 8px;background:#25d366;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:7px 8px;text-decoration:none}
+.cw svg{width:16px;height:16px;fill:#fff}
 .wa{display:flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:14px 18px;font-size:17px}
 .wa svg{width:22px;height:22px;fill:#fff}
 .ficha{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08);max-width:640px;margin:0 auto}
