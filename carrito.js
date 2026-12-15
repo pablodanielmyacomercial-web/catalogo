@@ -29,8 +29,12 @@ function pintar(){
 }
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".add");if(!b)return;ev.preventDefault();
   var l=get(),c=b.getAttribute("data-c"),k=-1;l.forEach(function(x,i){if(x.c===c)k=i});
-  if(k>=0)l.splice(k,1);else{l.push({c:c,t:b.getAttribute("data-t"),i:b.getAttribute("data-i")});btn.classList.remove("salta");void btn.offsetWidth;btn.classList.add("salta")}
+  if(k>=0)l.splice(k,1);else{l.push({c:c,t:b.getAttribute("data-t"),i:b.getAttribute("data-i")});if(window.fbq)fbq("track","AddToCart",{content_ids:["MYA-"+c],content_type:"product",content_name:b.getAttribute("data-t")});btn.classList.remove("salta");void btn.offsetWidth;btn.classList.add("salta")}
   set(l)});
 window.addEventListener("storage",pintar);
+// Píxel: cada clic que abre WhatsApp cuenta como contacto (el carrito manda todos sus productos).
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="wa.me"]');if(!a||!window.fbq)return;
+  var ids=a.classList.contains("env")?get().map(function(x){return "MYA-"+x.c}):(document.body.getAttribute("data-c")?["MYA-"+document.body.getAttribute("data-c")]:[]);
+  fbq("track","Contact",ids.length?{content_ids:ids,content_type:"product"}:{})},true);
 pintar();
 })();
