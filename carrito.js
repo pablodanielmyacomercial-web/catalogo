@@ -33,7 +33,9 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   set(l)});
 window.addEventListener("storage",pintar);
 // Píxel: cada clic que abre WhatsApp cuenta como contacto (el carrito manda todos sus productos).
-document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="wa.me"]');if(!a||!window.fbq)return;
+// Analytics: el mismo clic cuenta como evento clave "consulta_whatsapp".
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="wa.me"]');if(!a)return;
+  if(window.gtag)gtag("event","consulta_whatsapp",{send_to:"G-83PGBFFTNC"});if(!window.fbq)return;
   var ids=a.classList.contains("env")?get().map(function(x){return "MYA-"+x.c}):(document.body.getAttribute("data-c")?["MYA-"+document.body.getAttribute("data-c")]:[]);
   fbq("track","Contact",ids.length?{content_ids:ids,content_type:"product"}:{})},true);
 pintar();
