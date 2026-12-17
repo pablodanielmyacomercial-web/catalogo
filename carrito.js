@@ -1,5 +1,13 @@
 (function(){
 var K="mya_carrito",WA=document.body.getAttribute("data-wa"),R=document.body.getAttribute("data-raiz")||"";
+// Origen de la visita: se guarda 7 días y va como "(Ref. X)" al final del mensaje de WhatsApp, para saber qué anuncio trajo la consulta.
+// W2 = anuncio del catálogo optimizado a visitas (utm_content=visitas), RM = remarketing web (utm_campaign=vieron_producto),
+// WA = mensaje de remarketing por WhatsApp (utm_source=whatsapp), W1 = otro clic desde Meta (fbclid, sin utm: anuncio del catálogo optimizado a clics).
+var O="mya_origen";
+(function(){try{var p=new URLSearchParams(location.search),s=(p.get("utm_source")||"").toLowerCase(),c=(p.get("utm_campaign")||"").toLowerCase(),ct=(p.get("utm_content")||"").toLowerCase(),r="";
+  if(ct==="visitas")r="W2";else if(c==="vieron_producto")r="RM";else if(s==="whatsapp")r="WA";else if(p.get("fbclid"))r="W1";
+  if(r)localStorage.setItem(O,JSON.stringify({r:r,t:Date.now()}))}catch(e){}})();
+function origen(){try{var o=JSON.parse(localStorage.getItem(O));if(o&&Date.now()-o.t<7*864e5)return o.r}catch(e){}return ""}
 function get(){try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}}
 function set(l){try{localStorage.setItem(K,JSON.stringify(l))}catch(e){}pintar()}
 var btn=document.createElement("button");btn.className="cart vacio";btn.setAttribute("aria-label","Ver carrito");btn.innerHTML="🛒<span>0</span>";document.body.appendChild(btn);
@@ -35,6 +43,8 @@ window.addEventListener("storage",pintar);
 // Píxel: cada clic que abre WhatsApp cuenta como contacto (el carrito manda todos sus productos).
 // Analytics: el mismo clic cuenta como evento clave "consulta_whatsapp".
 document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="wa.me"]');if(!a)return;
+  var r=origen();if(r&&a.href.indexOf("Ref.%20")<0){var h=a.href,m=h.match(/([?&]text=)([^&]*)/);
+    a.href=m?h.replace(m[0],m[1]+m[2]+encodeURIComponent("\n\n(Ref. "+r+")")):h+(h.indexOf("?")<0?"?":"&")+"text="+encodeURIComponent("(Ref. "+r+")")}
   if(window.gtag)gtag("event","consulta_whatsapp",{send_to:"G-83PGBFFTNC"});if(!window.fbq)return;
   var ids=a.classList.contains("env")?get().map(function(x){return "MYA-"+x.c}):(document.body.getAttribute("data-c")?["MYA-"+document.body.getAttribute("data-c")]:[]);
   fbq("track","Contact",ids.length?{content_ids:ids,content_type:"product"}:{})},true);
