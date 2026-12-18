@@ -30,7 +30,8 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .card .q2{font-size:11px;color:#1d4fa3;padding:0 10px 8px;margin-top:-4px;line-height:1.3}
 .ficha .pq2{font-size:14px;color:#1d4fa3;margin:-6px 0 6px}
 .card .q3{font-size:11px;color:#c25a00;font-weight:600;padding:0 10px 8px;margin-top:-4px;line-height:1.3}
-.ficha .pq3{font-size:14px;color:#c25a00;font-weight:600;margin:0 0 12px}
+.ficha .pq3{font-size:14px;color:#c25a00;font-weight:600;margin:0 0 6px}
+.ficha .pq4{font-size:13px;color:#b3261e;margin:0 0 12px}
 .ficha .pq{font-size:15px;color:#0b7a3b;margin:0 0 12px}
 .ficha .pq b{font-size:24px}
 .card .lk{display:flex;flex-direction:column;flex:1;text-decoration:none}
