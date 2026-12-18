@@ -46,7 +46,7 @@ function pintarSubs(){if(!fr)return;if(!R){fs.innerHTML='';fs.classList.add('ocu
  fs.classList.remove('oculto');fs.innerHTML='<button type="button" class="chip'+(S?'':' on')+'" data-s="">Todo</button>'+
  subsDe(R).map(function(x){return '<button type="button" class="chip'+(x[0]===S?' on':'')+'" data-s="'+x[0]+'">'+x[1]+' ('+x[2]+')</button>'}).join('')}
 function aplicar(){secs.forEach(function(sec){var okR=!R||sec.dataset.r===R;sec.classList.toggle('oculto',!okR);
- [].forEach.call(sec.querySelectorAll('.sb'),function(b){b.classList.toggle('oculto',!!S&&b.dataset.s!==S)})});
+ [].forEach.call(sec.querySelectorAll('.sb'),function(b){b.classList.toggle('oculto',!!S&&S.split(',').indexOf(b.dataset.s)<0)})});
  if(fr)[].forEach.call(fr.children,function(c){c.classList.toggle('on',c.dataset.r===R)});
  [].forEach.call(fs.children,function(c){c.classList.toggle('on',c.dataset.s===S)});
  try{history.replaceState(null,'',(R||S)?'#'+(R?'r='+R:'')+(S?(R?'&':'')+'s='+S:''):location.pathname+location.search)}catch(e){}}
@@ -54,7 +54,7 @@ if(fr)fr.addEventListener('click',function(ev){var b=ev.target.closest('button')
  var f=document.querySelector('.filtros'),bu=document.querySelector('.busca');if(f)window.scrollTo({top:f.getBoundingClientRect().top+window.scrollY-(bu?bu.offsetHeight:0)-6,behavior:'smooth'})});
 fs.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;S=(b.dataset.s===S)?'':b.dataset.s;aplicar()});
 var h=location.hash.slice(1).split('&').reduce(function(a,p){var kv=p.split('=');if(kv[1])a[kv[0]]=kv[1];return a},{});
-if(h.r&&fr&&fr.querySelector('[data-r="'+h.r+'"]'))R=h.r;if(h.s)S=h.s;pintarSubs();if(S&&!fs.querySelector('[data-s="'+S+'"]'))S='';aplicar();
+if(h.r&&fr&&fr.querySelector('[data-r="'+h.r+'"]'))R=h.r;if(h.s)S=h.s;pintarSubs();if(S)S=S.split(',').filter(function(k){return fs.querySelector('[data-s="'+k+'"]')}).join(',');aplicar();
 })();</script></main>
 <footer>Imagen ilustrativa. 18 cuotas sin interés con Visa, Mastercard y Cabal. Hasta 12 cuotas sin interés con Naranja X y Tarjeta Sol. Planes de hasta 24 cuotas fijas con Visa y Mastercard, bancarizadas y no bancarizadas. 12 cuotas semanales sin interés sin tarjeta, con tu negocio en actividad y tu DNI. Descuentos especiales de hasta 30% en productos seleccionados, con pago de contado. Valor de cuota con tarjeta de crédito Visa, Mastercard o Cabal, sobre precio de lista vigente al 18/12/2026. Sujeto a variaciones comerciales y stock.</footer>
 <a class="fl" href="https://wa.me/5493812138185?text=Hola%20Pablo%2C%20vi%20el%20cat%C3%A1logo%20de%20M%26A%20y%20quiero%20consultar" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.1-4.2-.3-.4c-1-1.7-1.6-3.6-1.6-5.6C5.2 9.8 10 5.1 16 5.1s10.8 4.7 10.8 10.6S21.9 26.1 16 26.1zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
