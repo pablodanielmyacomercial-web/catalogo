@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://pablodanielmyaequipamientos.com.ar/sitemap.xml
