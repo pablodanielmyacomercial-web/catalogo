@@ -45,7 +45,12 @@ window.addEventListener("storage",pintar);
 document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="wa.me"]');if(!a)return;
   var r=origen();if(r&&a.href.indexOf("Ref.%20")<0){var h=a.href,m=h.match(/([?&]text=)([^&]*)/);
     a.href=m?h.replace(m[0],m[1]+m[2]+encodeURIComponent("\n\n(Ref. "+r+")")):h+(h.indexOf("?")<0?"?":"&")+"text="+encodeURIComponent("(Ref. "+r+")")}
-  if(window.gtag)gtag("event","consulta_whatsapp",{send_to:"G-83PGBFFTNC"});if(!window.fbq)return;
+  // Analytics guarda de qué producto, rubro, botón y anuncio vino cada consulta (dimensiones personalizadas, tablero en Looker Studio).
+  if(window.gtag){var cd=a.closest(".card"),bc=document.body.getAttribute("data-c"),ad=cd?cd.querySelector(".add"):(bc?document.querySelector('.add[data-c="'+bc+'"]'):null),
+    rr=a.closest("[data-r]"),car=a.classList.contains("env"),tp=car?"carrito":cd?"tarjeta":bc?"ficha":a.closest(".nada")?"buscador":"general";
+    gtag("event","consulta_whatsapp",{send_to:"G-83PGBFFTNC",producto:car?"Carrito ("+get().length+" productos)":ad?ad.getAttribute("data-c")+" - "+ad.getAttribute("data-t"):"(sin producto)",
+      rubro:rr?rr.getAttribute("data-r"):"(sin rubro)",boton:tp,origen:r||"directo"})}
+  if(!window.fbq)return;
   var ids=a.classList.contains("env")?get().map(function(x){return "MYA-"+x.c}):(document.body.getAttribute("data-c")?["MYA-"+document.body.getAttribute("data-c")]:[]);
   fbq("track","Contact",ids.length?{content_ids:ids,content_type:"product"}:{})},true);
 pintar();
